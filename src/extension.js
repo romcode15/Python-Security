@@ -8,6 +8,8 @@ function activate(context) {
     vscode.commands.registerCommand('pythonSecurity.analyzeSelection',()=>controller.analyzeSelection()),
     vscode.commands.registerCommand('pythonSecurity.showCoverage',()=>controller.showCoverage()),
     vscode.commands.registerCommand('pythonSecurity.analyze',()=>controller.analyzeCurrent()));
+  const {Scheduler}=require('./scheduler');
+  context.subscriptions.push(new Scheduler(controller,vscode));
   output.appendLine('Python Security DSR activada.');
   return controller;
 }
