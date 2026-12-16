@@ -10,7 +10,7 @@ function buildDiagnostics(vscode,document,result) {
     const severity={HIGH:vscode.DiagnosticSeverity.Error,MEDIUM:vscode.DiagnosticSeverity.Warning,LOW:vscode.DiagnosticSeverity.Information,UNDEFINED:vscode.DiagnosticSeverity.Information};
     const diagnostic=new vscode.Diagnostic(range,'['+f.severity+'] '+f.message+(f.cwe?' · '+f.cwe:''),severity[f.severity]);
     const info=require('./knowledge').describeFinding(f);
-    diagnostic.message+='\n'+info.explanation+'\nRecomendaci?n revisable: '+info.recommendation;
+    diagnostic.message+='\n'+info.explanation+'\nRecomendación revisable: '+info.recommendation;
     diagnostic.source='Python Security · '+result.analyzer.name;
     diagnostic.code=f.documentation?{value:f.rule,target:vscode.Uri.parse(f.documentation)}:f.rule;
     return diagnostic;
