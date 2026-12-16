@@ -38,6 +38,33 @@
           "minimum": 1000,
           "default": 20000,
           "description": "Tiempo límite del análisis en milisegundos."
+        },
+        "pythonSecurity.trigger": {
+          "type": "string",
+          "enum": [
+            "edicion",
+            "guardado",
+            "manual"
+          ],
+          "default": "edicion",
+          "description": "Disparador del analisis."
+        },
+        "pythonSecurity.debounceMs": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000,
+          "default": 1000,
+          "description": "Pausa antes del analisis automatico en milisegundos."
+        },
+        "pythonSecurity.logDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Carpeta de registros. Las rutas relativas se resuelven desde la primera carpeta de trabajo."
+        },
+        "pythonSecurity.saveSnapshots": {
+          "type": "boolean",
+          "default": true,
+          "description": "Guardar copias locales del codigo analizado para comparar versiones."
         }
       }
     },
@@ -47,6 +74,31 @@
         "title": "Analizar archivo actual",
         "category": "Python Security",
         "icon": "$(shield)"
+      },
+      {
+        "command": "pythonSecurity.showCoverage",
+        "title": "Mostrar cobertura del análisis",
+        "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.analyzeSelection",
+        "title": "Analizar fragmento seleccionado",
+        "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.listFindings",
+        "title": "Listar hallazgos del archivo",
+        "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.showFindingDetail",
+        "title": "Ver explicación del hallazgo",
+        "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.compareVersions",
+        "title": "Comparar hallazgos con la versión anterior",
+        "category": "Python Security"
       }
     ],
     "menus": {
@@ -56,7 +108,28 @@
           "when": "editorLangId == python",
           "group": "navigation"
         }
+      ],
+      "editor/context": [
+        {
+          "command": "pythonSecurity.analyzeSelection",
+          "when": "editorLangId == python && editorHasSelection",
+          "group": "pythonSecurity"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pythonSecurity.showFindingDetail",
+          "when": "false"
+        }
       ]
-    }
+    },
+    "keybindings": [
+      {
+        "command": "pythonSecurity.listFindings",
+        "key": "ctrl+alt+shift+h",
+        "mac": "cmd+alt+shift+h",
+        "when": "editorTextFocus && editorLangId == python"
+      }
+    ]
   }
 }
