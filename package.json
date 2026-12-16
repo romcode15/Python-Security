@@ -23,5 +23,23 @@
   },
   "devDependencies": {
     "@vscode/test-electron": "3.1.0"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Python Security DSR",
+      "properties": {
+        "pythonSecurity.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Ruta del intérprete Python con Bandit. Vacío permite detección automática."
+        },
+        "pythonSecurity.timeoutMs": {
+          "type": "number",
+          "minimum": 1000,
+          "default": 20000,
+          "description": "Tiempo límite del análisis en milisegundos."
+        }
+      }
+    }
   }
 }
