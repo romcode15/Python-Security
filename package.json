@@ -52,6 +52,11 @@
         "command": "pythonSecurity.showCoverage",
         "title": "Mostrar cobertura del an?lisis",
         "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.analyzeSelection",
+        "title": "Analizar fragmento seleccionado",
+        "category": "Python Security"
       }
     ],
     "menus": {
@@ -60,6 +65,13 @@
           "command": "pythonSecurity.analyze",
           "when": "editorLangId == python",
           "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "pythonSecurity.analyzeSelection",
+          "when": "editorLangId == python && editorHasSelection",
+          "group": "pythonSecurity"
         }
       ]
     }

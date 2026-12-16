@@ -16,10 +16,22 @@ class Controller {
       v.window.showWarningMessage('Abre un documento Python para analizar.');
       return null;
     }
+    return this.analyzeDocument(document);
+  }
+  async analyzeSelection() {
+    const editor=this.vscode.window.activeTextEditor;
+    if(!editor || editor.document.languageId!=='python') {this.vscode.window.showWarningMessage('Abre un documento Python.');return null;}
+    if(!editor.selection || editor.selection.isEmpty){this.vscode.window.showWarningMessage('Selecciona c?digo para analizar.');return null;}
+    return this.analyzeDocument(editor.document,{selection:editor.selection,trigger:'seleccion'});
+  }
+  async analyzeDocument(document,{selection=null,trigger='manual'}={}) {
+    const v=this.vscode;
+    const {prepareSource,offsetResult}=require('./core/selection');
+    const scope=prepareSource(v,document,selection);
     const sequence=++this.sequence;
     this.abort?.abort();
     const abort=new AbortController();this.abort=abort;
-    const version=document.version,source=document.getText();
+    const version=document.version,source=scope.source;
     const config=v.workspace.getConfiguration('pythonSecurity',document.uri);
     try {
       const result=await this.analyzeSource(source,{
@@ -28,10 +40,10 @@ class Controller {
       if (document.isClosed || document.version!==version || this.sequence!==sequence) return null;
       if(this.collection) {
         const {buildDiagnostics}=require('./ui');
-        this.collection.set(document.uri,buildDiagnostics(v,document,result));
+        this.collection.set(document.uri,buildDiagnostics(v,document,offsetResult(result,scope)));
       }
-      this.last={uri:document.uri,version,result};
-      this.output.appendLine(JSON.stringify({document:document.uri.toString(),version,...result},null,2));
+      this.last={uri:document.uri,version,result,displayResult:offsetResult(result,scope),scope,source,trigger};
+      this.output.appendLine(JSON.stringify({document:document.uri.toString(),version,scope:scope.label,...result},null,2));
       this.output.show(true);
       return result;
     } catch(error) {
@@ -49,7 +61,7 @@ class Controller {
     if (!doc || !this.last || this.last.uri.toString()!==doc.uri.toString() || this.last.version!==doc.version) {
       this.vscode.window.showInformationMessage('Analiza la versi?n actual para consultar la cobertura.');return;
     }
-    this.output.appendLine(formatCoverage(this.last.result));this.output.show(true);
+    this.output.appendLine(this.last.scope.label+String.fromCharCode(10)+formatCoverage(this.last.displayResult));this.output.show(true);
   }
   dispose() {this.sequence++;this.abort?.abort();this.collection?.dispose();this.closed?.dispose();}
 }
