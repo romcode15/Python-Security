@@ -1,7 +1,7 @@
 'use strict';
 class Scheduler {
  constructor(controller,vscode) {
-  this.controller=controller;this.vscode=vscode;this.timers=new Map();this.listeners=[];
+  this.controller=controller;controller.scheduler=this;this.vscode=vscode;this.timers=new Map();this.listeners=[];
   const w=vscode.workspace;
   for(const [event,fn] of [
    ['onDidChangeTextDocument',e=>this.change(e)],
