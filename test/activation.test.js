@@ -7,7 +7,7 @@ test('la activación registra el comando y recursos liberables',()=>{
  const output={appendLine(){},dispose(){}};
  Module._load=function(id,...args){
   return id==='vscode'?{
-    window:{createOutputChannel:()=>output},
+    window:{createOutputChannel:()=>output}, workspace:{},
     commands:{registerCommand:(id,fn)=>{commands.set(id,fn);return {dispose(){}};}}
   }:original.call(this,id,...args);
  };

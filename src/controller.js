@@ -4,6 +4,11 @@ class Controller {
   constructor(vscode,output,analyze=analyzeSource) {
     this.vscode=vscode;this.output=output;this.analyzeSource=analyze;
     this.sequence=0;this.abort=null;this.last=null;
+    this.collection=vscode.languages?.createDiagnosticCollection('python-security');
+    this.closed=vscode.workspace.onDidCloseTextDocument?.(document=>{
+      this.collection?.delete(document.uri);
+      if (this.last?.uri.toString()===document.uri.toString()) this.last=null;
+    });
   }
   async analyzeCurrent() {
     const v=this.vscode,document=v.window.activeTextEditor?.document;
@@ -21,6 +26,10 @@ class Controller {
         pythonPath:config.get('pythonPath',''),
         timeoutMs:config.get('timeoutMs',20000),signal:abort.signal});
       if (document.isClosed || document.version!==version || this.sequence!==sequence) return null;
+      if(this.collection) {
+        const {buildDiagnostics}=require('./ui');
+        this.collection.set(document.uri,buildDiagnostics(v,document,result));
+      }
       this.last={uri:document.uri,version,result};
       this.output.appendLine(JSON.stringify({document:document.uri.toString(),version,...result},null,2));
       this.output.show(true);
@@ -28,11 +37,12 @@ class Controller {
     } catch(error) {
       if (this.sequence!==sequence || error.code==='ABORTED' || document.isClosed || document.version!==version) return null;
       this.last=null;
+      this.collection?.delete(document.uri);
       this.output.appendLine('Error: '+error.message);
       v.window.showErrorMessage('No se pudo analizar Python: '+error.message);
       return null;
     }
   }
-  dispose() {this.sequence++;this.abort?.abort();}
+  dispose() {this.sequence++;this.abort?.abort();this.collection?.dispose();this.closed?.dispose();}
 }
 module.exports={Controller};
