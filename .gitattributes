@@ -1,0 +1,2 @@
+evaluation/casos/*.py text eol=lf
+evaluation/casos/etiquetas.json text eol=lf
