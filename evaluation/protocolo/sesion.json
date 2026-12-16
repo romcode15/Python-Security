@@ -1,0 +1,15 @@
+{
+  "estado": "plantilla_sin_observaciones",
+  "commit": null,
+  "hash_manifiesto": null,
+  "participantes": null,
+  "limite_revision_s": null,
+  "orden_contrabalanceado": null,
+  "motor_independiente": {
+    "nombre": null,
+    "version": null,
+    "reglas": null,
+    "configuracion": null
+  },
+  "consentimiento_registrado": false
+}
