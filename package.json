@@ -60,6 +60,11 @@
           "type": "string",
           "default": "",
           "description": "Carpeta de registros. Las rutas relativas se resuelven desde la primera carpeta de trabajo."
+        },
+        "pythonSecurity.saveSnapshots": {
+          "type": "boolean",
+          "default": true,
+          "description": "Guardar copias locales del codigo analizado para comparar versiones."
         }
       }
     },

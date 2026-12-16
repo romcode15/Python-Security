@@ -78,7 +78,8 @@ class Controller {
       const configured=config.get('logDirectory','').trim();
       const root=this.vscode.workspace.workspaceFolders?.[0]?.uri.fsPath??this.context.globalStorageUri.fsPath;
       const directory=configured?path.resolve(root,configured):path.join(this.context.globalStorageUri.fsPath,'registros');
-      if(!this.runLog||this.runLog.directory!==directory)this.runLog=new RunLog(directory);
+      const snapshots=config.get('saveSnapshots',true);
+      if(!this.runLog||this.runLog.directory!==directory||this.runLog.snapshots!==snapshots)this.runLog=new RunLog(directory,{snapshots});
       try{await this.runLog.append(record,base.source);}catch(error){this.output.appendLine('No se pudo guardar el registro: '+error.message);}
     }
     return record;
