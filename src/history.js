@@ -24,6 +24,10 @@ class RunLog {
   await fs.appendFile(this.runsFile,JSON.stringify(record)+'\n','utf8');return record;});
   this.queue=task.catch(()=>{});return task;
  }
+ async appendComparison(comparison) {
+  const task=this.queue.then(async()=>{await fs.mkdir(this.directory,{recursive:true});await fs.appendFile(path.join(this.directory,'comparaciones.jsonl'),JSON.stringify({fecha:new Date().toISOString(),...comparison})+'\n','utf8');});
+  this.queue=task.catch(()=>{});return task;
+ }
  async lastTwoVersions(documentId) {
   const runs=(await this.list({documentId})).filter(r=>['completo','parcial'].includes(r.estado)&&r.disparador!=='seleccion');
   const after=runs.at(-1);if(!after)return null;
