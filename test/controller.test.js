@@ -2,14 +2,14 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {Controller}=require('../src/controller');
 function fixture(analyze) {
- const errors=[],warnings=[],lines=[];
+ const errors=[],warnings=[],lines=[],published=new Map();let close;let disposed=false;
  const document={languageId:'python',version:1,isClosed:false,uri:{toString:()=> 'untitled:test'},getText:()=> 'value = eval(input())\n'};
  const v={
   window:{activeTextEditor:{document},showErrorMessage:m=>errors.push(m),showWarningMessage:m=>warnings.push(m)},
-  workspace:{getConfiguration:()=>({get:(k,d)=>d})}
+  workspace:{getConfiguration:()=>({get:(k,d)=>d}),onDidCloseTextDocument:fn=>{close=fn;return {dispose(){}};}}, languages:{createDiagnosticCollection:()=>({set:(uri,value)=>published.set(uri.toString(),value),delete:uri=>published.delete(uri.toString()),dispose:()=>{disposed=true;}})}
  };
  const c=new Controller(v,{appendLine:m=>lines.push(m),show(){}},analyze);
- return {c,document,errors,warnings,lines,v};
+ return {c,document,errors,warnings,lines,v,published,closeDocument:()=>close(document),isDisposed:()=>disposed};
 }
 test('analiza el contenido sin guardar y conserva su versión',async()=>{
  let source;
@@ -33,4 +33,17 @@ test('comprueba el lenguaje del editor',async()=>{
 test('el cierre cancela el proceso pendiente',async()=>{
  let signal;const f=fixture(async(s,o)=>{signal=o.signal;return {findings:[]}});
  await f.c.analyzeCurrent();f.c.dispose();assert.equal(signal.aborted,true);
+});
+
+test('el fallo vigente limpia los diagnósticos y el cierre libera la colección',async()=>{
+ const f=fixture(async()=>({findings:[]}));
+ await f.c.analyzeCurrent();assert.equal(f.published.has(f.document.uri.toString()),true);
+ f.c.analyzeSource=async()=>{throw Error('motor fallido')};
+ await f.c.analyzeCurrent();assert.equal(f.published.size,0);
+ f.c.dispose();assert.equal(f.isDisposed(),true);
+});
+test('cerrar un documento elimina su resultado y diagnósticos',async()=>{
+ const f=fixture(async()=>({findings:[]}));
+ await f.c.analyzeCurrent();f.closeDocument();
+ assert.equal(f.published.size,0);assert.equal(f.c.last,null);
 });
