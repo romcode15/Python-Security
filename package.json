@@ -1,0 +1,27 @@
+{
+  "name": "python-security-dsr",
+  "displayName": "Python Security DSR",
+  "description": "Análisis estático local de código Python en VS Code.",
+  "version": "0.1.0",
+  "publisher": "grupo2-dsr",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:host": "node scripts/test-host.js"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "3.1.0"
+  }
+}
