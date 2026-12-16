@@ -40,6 +40,23 @@
           "description": "Tiempo límite del análisis en milisegundos."
         }
       }
+    },
+    "commands": [
+      {
+        "command": "pythonSecurity.analyze",
+        "title": "Analizar archivo actual",
+        "category": "Python Security",
+        "icon": "$(shield)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "pythonSecurity.analyze",
+          "when": "editorLangId == python",
+          "group": "navigation"
+        }
+      ]
     }
   }
 }
