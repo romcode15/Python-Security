@@ -74,6 +74,16 @@
         "command": "pythonSecurity.analyzeSelection",
         "title": "Analizar fragmento seleccionado",
         "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.listFindings",
+        "title": "Listar hallazgos del archivo",
+        "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.showFindingDetail",
+        "title": "Ver explicaci?n del hallazgo",
+        "category": "Python Security"
       }
     ],
     "menus": {
@@ -90,7 +100,21 @@
           "when": "editorLangId == python && editorHasSelection",
           "group": "pythonSecurity"
         }
+      ],
+      "commandPalette": [
+        {
+          "command": "pythonSecurity.showFindingDetail",
+          "when": "false"
+        }
       ]
-    }
+    },
+    "keybindings": [
+      {
+        "command": "pythonSecurity.listFindings",
+        "key": "ctrl+alt+shift+h",
+        "mac": "cmd+alt+shift+h",
+        "when": "editorTextFocus && editorLangId == python"
+      }
+    ]
   }
 }
