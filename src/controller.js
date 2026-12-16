@@ -43,6 +43,14 @@ class Controller {
       return null;
     }
   }
+  showCoverage() {
+    const {formatCoverage}=require('./ui');
+    const doc=this.vscode.window.activeTextEditor?.document;
+    if (!doc || !this.last || this.last.uri.toString()!==doc.uri.toString() || this.last.version!==doc.version) {
+      this.vscode.window.showInformationMessage('Analiza la versi?n actual para consultar la cobertura.');return;
+    }
+    this.output.appendLine(formatCoverage(this.last.result));this.output.show(true);
+  }
   dispose() {this.sequence++;this.abort?.abort();this.collection?.dispose();this.closed?.dispose();}
 }
 module.exports={Controller};
