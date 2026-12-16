@@ -1,10 +1,13 @@
 'use strict';
 function activate(context) {
-  const vscode = require('vscode');
-  const output = vscode.window.createOutputChannel('Python Security DSR');
-  context.subscriptions.push(output);
+  const vscode=require('vscode');
+  const output=vscode.window.createOutputChannel('Python Security DSR');
+  const {Controller}=require('./controller');
+  const controller=new Controller(vscode,output);
+  context.subscriptions.push(output,controller,
+    vscode.commands.registerCommand('pythonSecurity.analyze',()=>controller.analyzeCurrent()));
   output.appendLine('Python Security DSR activada.');
-  return {output};
+  return controller;
 }
 function deactivate() {}
-module.exports = {activate, deactivate};
+module.exports={activate,deactivate};
