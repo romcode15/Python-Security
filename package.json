@@ -55,6 +55,11 @@
           "maximum": 10000,
           "default": 1000,
           "description": "Pausa antes del analisis automatico en milisegundos."
+        },
+        "pythonSecurity.logDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Carpeta de registros. Las rutas relativas se resuelven desde la primera carpeta de trabajo."
         }
       }
     },

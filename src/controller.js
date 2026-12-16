@@ -1,8 +1,8 @@
 'use strict';
 const {analyzeSource}=require('./core/pipeline');
 class Controller {
-  constructor(vscode,output,analyze=analyzeSource) {
-    this.vscode=vscode;this.output=output;this.analyzeSource=analyze;
+  constructor(vscode,output,analyze=analyzeSource,context=null) {
+    this.vscode=vscode;this.output=output;this.analyzeSource=analyze;this.context=context;this.runs=[];this.runLog=null;
     this.sequence=0;this.abort=null;this.last=null;this.states=new Map();this.disposed=false;
     this.collection=vscode.languages?.createDiagnosticCollection('python-security');
     this.closed=vscode.workspace.onDidCloseTextDocument?.(document=>{
@@ -33,27 +33,32 @@ class Controller {
   async analyzeDocument(document,{selection=null,trigger='manual',since=performance.now()}={}) {
     const v=this.vscode;
     const {prepareSource,offsetResult}=require('./core/selection');
+    this.scheduler?.clear(document);
     const scope=prepareSource(v,document,selection);
+    const startedAt=performance.now();
     const state=this.state(document);
     const sequence=++state.sequence;
     state.abort?.abort();
     const abort=new AbortController();this.abort=abort;state.abort=abort;
     const version=document.version,source=scope.source;
+    const base={documentId:document.uri.toString(),context:scope.context,trigger,source,documentVersion:version,lineOffset:scope.lineOffset,columnOffset:scope.columnOffset};
     const config=v.workspace.getConfiguration('pythonSecurity',document.uri);
     try {
       const result=await this.analyzeSource(source,{
         pythonPath:config.get('pythonPath',''),
         timeoutMs:config.get('timeoutMs',20000),signal:abort.signal});
-      if (document.isClosed || document.version!==version || state.sequence!==sequence || this.disposed) return null;
+      if (document.isClosed || document.version!==version || state.sequence!==sequence || this.disposed) {await this.recordRun({...base,result:offsetResult(result,scope),status:'descartado'},startedAt,since);return null;}
       if(this.collection) {
         const {buildDiagnostics}=require('./ui');
         this.collection.set(document.uri,buildDiagnostics(v,document,offsetResult(result,scope)));
       }
-      this.last={uri:document.uri,version,result,displayResult:offsetResult(result,scope),scope,source,trigger};state.last=this.last;
+      const record=await this.recordRun({...base,result:offsetResult(result,scope)},startedAt,since);
+      this.last={uri:document.uri,version,result,displayResult:offsetResult(result,scope),scope,source,trigger,record};state.last=this.last;
       this.output.appendLine(JSON.stringify({document:document.uri.toString(),version,scope:scope.label,...result},null,2));
       this.output.show(true);
       return result;
     } catch(error) {
+      await this.recordRun({...base,status:error.code==='ABORTED'?'cancelado':error.code==='TIMEOUT'?'tiempo-agotado':'error',error},startedAt,since);
       if (state.sequence!==sequence || this.disposed || error.code==='ABORTED' || document.isClosed || document.version!==version) return null;
       this.last=null;state.last=null;
       this.collection?.delete(document.uri);
@@ -61,6 +66,22 @@ class Controller {
       v.window.showErrorMessage('No se pudo analizar Python: '+error.message);
       return null;
     }
+  }
+  async recordRun(base,startedAt,since) {
+    const {createRunRecord,RunLog}=require('./history');
+    const now=performance.now();
+    const record=createRunRecord({...base,timing:{waitMs:Math.max(0,startedAt-since),processingMs:now-startedAt,totalMs:now-since}});
+    this.runs.push(record);
+    if(this.context?.globalStorageUri) {
+      const config=this.vscode.workspace.getConfiguration('pythonSecurity');
+      const path=require('node:path');
+      const configured=config.get('logDirectory','').trim();
+      const root=this.vscode.workspace.workspaceFolders?.[0]?.uri.fsPath??this.context.globalStorageUri.fsPath;
+      const directory=configured?path.resolve(root,configured):path.join(this.context.globalStorageUri.fsPath,'registros');
+      if(!this.runLog||this.runLog.directory!==directory)this.runLog=new RunLog(directory);
+      try{await this.runLog.append(record,base.source);}catch(error){this.output.appendLine('No se pudo guardar el registro: '+error.message);}
+    }
+    return record;
   }
   showCoverage() {
     const {formatCoverage}=require('./ui');
