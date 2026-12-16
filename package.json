@@ -38,6 +38,23 @@
           "minimum": 1000,
           "default": 20000,
           "description": "Tiempo límite del análisis en milisegundos."
+        },
+        "pythonSecurity.trigger": {
+          "type": "string",
+          "enum": [
+            "edicion",
+            "guardado",
+            "manual"
+          ],
+          "default": "edicion",
+          "description": "Disparador del analisis."
+        },
+        "pythonSecurity.debounceMs": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000,
+          "default": 1000,
+          "description": "Pausa antes del analisis automatico en milisegundos."
         }
       }
     },
