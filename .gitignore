@@ -3,3 +3,4 @@ node_modules/
 .venv/
 __pycache__/
 *.vsix
+evaluation/casos/resultados/
