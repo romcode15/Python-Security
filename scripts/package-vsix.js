@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+const out=path.join(root,'dist',manifest.name+'-'+manifest.version+'.vsix');
+fs.mkdirSync(path.dirname(out),{recursive:true});
+const cli=path.resolve(path.dirname(require.resolve('@vscode/vsce')),'..','vsce');
+const result=spawnSync(process.execPath,[cli,'package','--out',out,'--no-dependencies','--githubBranch','main','--skip-license'],{cwd:root,stdio:'inherit',windowsHide:true});
+if(result.error)throw result.error;
+if(result.status!==0)process.exit(result.status??1);
+console.log(out);
