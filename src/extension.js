@@ -5,6 +5,7 @@ function activate(context) {
   const {Controller}=require('./controller');
   const controller=new Controller(vscode,output,undefined,context);
   context.subscriptions.push(output,controller,
+    vscode.commands.registerCommand('pythonSecurity.exportMarkdown',destination=>require('./export-markdown').exportMarkdown(controller,destination)),
     vscode.commands.registerCommand('pythonSecurity.evaluateDataset',folder=>require('./evaluate-command').evaluateDataset(controller,folder)),
     vscode.commands.registerCommand('pythonSecurity.compareVersions',()=>require('./comparison').compareVersions(controller)),
     vscode.commands.registerCommand('pythonSecurity.listFindings',()=>require('./finding-details').listFindings(controller)),

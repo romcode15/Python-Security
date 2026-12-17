@@ -54,7 +54,7 @@ class Controller {
       }
       const record=await this.recordRun({...base,result:offsetResult(result,scope)},startedAt,since);
       if(state.sequence!==sequence || document.isClosed || document.version!==version || this.disposed)return null;
-      this.last={uri:document.uri,version,result,displayResult:offsetResult(result,scope),scope,source,trigger,record};state.last=this.last;
+      this.last={uri:document.uri,version,result,displayResult:offsetResult(result,scope),scope,source,trigger,record,sequence};state.last=this.last;
       this.output.appendLine(JSON.stringify({document:document.uri.toString(),version,scope:scope.label,...result},null,2));
       if(trigger==='manual'||trigger==='seleccion')this.output.show(true);
       return result;

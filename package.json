@@ -105,6 +105,11 @@
         "command": "pythonSecurity.evaluateDataset",
         "title": "Evaluar conjunto de casos etiquetados",
         "category": "Python Security"
+      },
+      {
+        "command": "pythonSecurity.exportMarkdown",
+        "title": "Exportar informe Markdown",
+        "category": "Python Security"
       }
     ],
     "menus": {
