@@ -1,6 +1,6 @@
-test/**
-scripts/**
-.vscode/**
-.vscode-test/**
-node_modules/**
-docs/**
+**
+!README.md
+!INSTALL.md
+!package.json
+!src/**
+!python/segmenter.py

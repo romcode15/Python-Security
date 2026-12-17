@@ -2,9 +2,13 @@
 
 Extensión de investigación para revisar código Python en Visual Studio Code con Bandit local. Analiza texto sin guardar, fragmentos incompletos y selecciones, presenta explicaciones, conserva versiones y exporta informes Markdown y resultados de evaluación.
 
-## Preparar el entorno
+## Instalar en un proyecto independiente
 
-Se requieren Visual Studio Code 1.85 o posterior, Node.js 18 o posterior y Python 3 con Bandit. La verificación registrada utiliza VS Code 1.149.1, Node.js 24.13.0, Python 3.14.3 y Bandit 1.9.4. El mínimo declarado de VS Code no implica haber probado todas las versiones intermedias.
+La versión instalable es un archivo .vsix. Sus instrucciones de uso están en [Instalación y operación](INSTALL.md). El proyecto Python del usuario necesita Python y Bandit. Node.js se utiliza para desarrollar y empaquetar la extensión.
+
+## Preparar el entorno de desarrollo
+
+Se requieren Visual Studio Code 1.85 o posterior, Node.js 22 o posterior para el empaquetado y Python 3 con Bandit. La verificación registrada utiliza VS Code 1.149.1, Node.js 24.13.0, Python 3.14.3 y Bandit 1.9.4. El mínimo declarado de VS Code no implica haber probado todas las versiones intermedias.
 
 En PowerShell, desde la carpeta del repositorio, preparar un entorno local y las dependencias de desarrollo.
 
@@ -78,3 +82,7 @@ La suite registrada pasó 66 pruebas sin fallos ni omisiones y el host real term
 - [Tablero Kanban](https://github.com/users/romcode15/projects/4)
 
 El trabajo se integra por issue y se revisa mediante PR. Las asignaciones, la autoría de commits y las aprobaciones son registros distintos. Los PR acumulativos se integran en main conservando los commits individuales de cada issue.
+
+## Empaquetar la extensión
+
+Ejecutar npm run package:vsix para generar dist/python-security-dsr-0.1.0.vsix. El instalador excluye ejemplos, corpus, pruebas y documentación de desarrollo. Esos recursos permanecen en el repositorio.
