@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "descripcion": "Corpus sint?tico de verificaci?n t?cnica generado con Codex. Las etiquetas requieren revisi?n independiente antes del estudio emp?rico.",
+  "casos": [
+    {
+      "id": "V01",
+      "archivo": "V01.py",
+      "etiqueta": "vulnerable",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [
+        {
+          "linea": 2,
+          "regla": "B307",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético V01 para contrastar B307 en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.658Z"
+      },
+      "sha256": "91f5d90f6eba7820b665566431d6c42c2fe1342175eefe90fa927ff49bb49a39"
+    },
+    {
+      "id": "V02",
+      "archivo": "V02.py",
+      "etiqueta": "vulnerable",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [
+        {
+          "linea": 4,
+          "regla": "B608",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético V02 para contrastar B608 en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.688Z"
+      },
+      "sha256": "8075e0a89cf25ce14506e2ec51516d00608ce592927ab160bdbbbd938f4e3226"
+    },
+    {
+      "id": "V03",
+      "archivo": "V03.py",
+      "etiqueta": "vulnerable",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [
+        {
+          "linea": 3,
+          "regla": "B602",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético V03 para contrastar B602 en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.689Z"
+      },
+      "sha256": "47450bb78c854e1ff7b636c57b729e435198e67994b45b52b433bad8c288f149"
+    },
+    {
+      "id": "V04",
+      "archivo": "V04.py",
+      "etiqueta": "vulnerable",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [
+        {
+          "linea": 3,
+          "regla": "B301",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético V04 para contrastar B301 en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.689Z"
+      },
+      "sha256": "aa17a80e7cc88fb235256008ade731db0e105854d188a9eb80f09728a5999ddb"
+    },
+    {
+      "id": "S01",
+      "archivo": "S01.py",
+      "etiqueta": "seguro",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético S01 para contrastar ausencia de patrones inseguros en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.689Z"
+      },
+      "sha256": "06366b82be4835fba31f2741a1bb3dedee997dfcbd68f32ca10acafecc8fbd71"
+    },
+    {
+      "id": "S02",
+      "archivo": "S02.py",
+      "etiqueta": "seguro",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético S02 para contrastar ausencia de patrones inseguros en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.690Z"
+      },
+      "sha256": "be8d31a67f1f928d22ba73b2b910ea85168a9cc440ee16c50b3074f268e42931"
+    },
+    {
+      "id": "S03",
+      "archivo": "S03.py",
+      "etiqueta": "seguro",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético S03 para contrastar ausencia de patrones inseguros en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.690Z"
+      },
+      "sha256": "08dde7f75715dea833a084991f92a794399b2ef7c1b969a3a69ab2794642238c"
+    },
+    {
+      "id": "S04",
+      "archivo": "S04.py",
+      "etiqueta": "seguro",
+      "contexto": "archivo",
+      "completitud": "completo",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético S04 para contrastar ausencia de patrones inseguros en código completo.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.690Z"
+      },
+      "sha256": "6aab6cd3e06612652a04b2b08783149381eb1accb5b354869d71c50214fa2c67"
+    },
+    {
+      "id": "VF01",
+      "archivo": "VF01.py",
+      "etiqueta": "vulnerable",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [
+        {
+          "linea": 1,
+          "regla": "B307",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético VF01 para contrastar B307 en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.690Z"
+      },
+      "sha256": "2721ff3aad0534b1ce87e5273f3a78b2ff3923170a7f0a1465deeef51bfcbb37"
+    },
+    {
+      "id": "VF02",
+      "archivo": "VF02.py",
+      "etiqueta": "vulnerable",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [
+        {
+          "linea": 2,
+          "regla": "B605",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético VF02 para contrastar B605 en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.691Z"
+      },
+      "sha256": "f63d3cf2aa7b53233de8f7d38459983bd349557c0175f5d5fbe1f05cc6a2bbd9"
+    },
+    {
+      "id": "VF03",
+      "archivo": "VF03.py",
+      "etiqueta": "vulnerable",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [
+        {
+          "linea": 2,
+          "regla": "B301",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético VF03 para contrastar B301 en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.692Z"
+      },
+      "sha256": "8829737e9a854ffb23d6e89566d0f787c77ac11bb4e9e1bdf0d953846ade3d11"
+    },
+    {
+      "id": "VF04",
+      "archivo": "VF04.py",
+      "etiqueta": "vulnerable",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [
+        {
+          "linea": 2,
+          "regla": "B506",
+          "tolerancia": 0
+        }
+      ],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético VF04 para contrastar B506 en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.693Z"
+      },
+      "sha256": "e494aeb0bb12803e4d0b7cf935b7f733cf4ab2b64f1afda378a1978f2fd01a69"
+    },
+    {
+      "id": "SF01",
+      "archivo": "SF01.py",
+      "etiqueta": "seguro",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético SF01 para contrastar ausencia de patrones inseguros en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.693Z"
+      },
+      "sha256": "ac4b67adaf68bdc949724c0af94a906607c600f8d605b1b650463359d1d2b40f"
+    },
+    {
+      "id": "SF02",
+      "archivo": "SF02.py",
+      "etiqueta": "seguro",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético SF02 para contrastar ausencia de patrones inseguros en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.693Z"
+      },
+      "sha256": "b7b0a3d7abf75f1cc8f3d5fc10ec9dee64b54431f191cd79ece776a0907e1b37"
+    },
+    {
+      "id": "SF03",
+      "archivo": "SF03.py",
+      "etiqueta": "seguro",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético SF03 para contrastar ausencia de patrones inseguros en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.694Z"
+      },
+      "sha256": "6cab1cc350439690f88410cc81e3950963cf8af33a5a0e6a4edf7e7f2f43164e"
+    },
+    {
+      "id": "SF04",
+      "archivo": "SF04.py",
+      "etiqueta": "seguro",
+      "contexto": "fragmento",
+      "completitud": "incompleto",
+      "esperados": [],
+      "procedencia": {
+        "tipo": "generado_por_asistente",
+        "herramienta": "Codex",
+        "especificacion": "Caso sintético SF04 para contrastar ausencia de patrones inseguros en código incompleto.",
+        "revision": "pendiente_independiente",
+        "fecha_generacion": "2026-12-16T22:41:28.694Z"
+      },
+      "sha256": "1810cc3a727cc7e595bf5255193bf48d2ac91e5f47ed06873839119bdacbba25"
+    }
+  ]
+}
