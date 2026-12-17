@@ -55,4 +55,49 @@ exports.run=async()=>{
  assert.ok(last.result.findings.some(f=>f.rule==='B307'));
  await config.update('trigger','manual',vscode.ConfigurationTarget.Global);
  console.log('HOST M2 OK: análisis automático tras pausa y tiempos de publicación en VS Code '+vscode.version);
+const path=require('node:path'),os=require('node:os');
+ const directory=await fs.mkdtemp(path.join(os.tmpdir(),'pysec-reports-'));
+ try {
+  const exportFile=async name=>{
+   const uri=vscode.Uri.file(path.join(directory,name+'.md'));
+   const report=await vscode.commands.executeCommand('pythonSecurity.exportMarkdown',uri);
+   assert.ok(report);
+   return fs.readFile(uri.fsPath,'utf8');
+  };
+  await replace('data = input()\nvalue = eval(data)\n');
+  await vscode.commands.executeCommand('pythonSecurity.analyze');
+  const full=await exportFile('completo');
+  const d=vscode.languages.getDiagnostics(doc.uri).find(d=>(d.code?.value??d.code)==='B307');
+  assert.ok(full.includes('L'+(d.range.start.line+1)+':C'+(d.range.start.character+1)+'–L'+(d.range.end.line+1)+':C'+(d.range.end.character+1)));
+  assert.ok(full.includes('**Versión** '+doc.version));
+  assert.ok(full.includes('**Estado** completo'));
+  await replace('def check():\n    value = eval(data)\n    broken = (\n');
+  await vscode.window.showTextDocument(doc);
+  editor.selection=new vscode.Selection(1,4,2,14);
+  await vscode.commands.executeCommand('pythonSecurity.analyzeSelection');
+  const partialReport=await exportFile('parcial');
+  assert.ok(partialReport.includes('fragmento seleccionado (líneas 2–3)'));
+  assert.ok(partialReport.includes('L2:C13–L2:C23'));
+  assert.ok(partialReport.includes('**Sin analizar** Línea 3'));
+  await replace('value = 1\n');
+  await vscode.commands.executeCommand('pythonSecurity.analyze');
+  const clean=await exportFile('limpio');
+  assert.ok(clean.includes('Hallazgos (0)'));assert.ok(clean.includes('Sin hallazgos en las líneas analizadas.'));
+  await config.update('pythonPath','__pysec_missing__',vscode.ConfigurationTarget.Global);
+  await replace('value = 2\n');
+  const failed=await exportFile('fallo');
+  assert.ok(failed.includes('**Estado** error'));
+  assert.ok(failed.includes('**Error**'));
+  assert.ok(!failed.includes('Sin hallazgos en las líneas analizadas.'));
+  await config.update('pythonPath',process.env.PYTHON_SECURITY_PYTHON||'',vscode.ConfigurationTarget.Global);
+  console.log('HOST M3 OK: informes completo, parcial, limpio y fallido con rangos del editor');
+  const evaluated=await vscode.commands.executeCommand('pythonSecurity.evaluateDataset',vscode.Uri.file(path.resolve(__dirname,'../../evaluation/casos')));
+  assert.ok(evaluated);assert.equal(evaluated.evaluation.casos.length,16);
+  assert.equal(evaluated.evaluation.resumen.errores,0);
+  const saved=JSON.parse(await fs.readFile(evaluated.files.json,'utf8'));
+  const csv=await fs.readFile(evaluated.files.csv,'utf8');
+  assert.equal(saved.casos.length,16);assert.equal(csv.trim().split('\n').length,17);
+  console.log('HOST M3 OK: evaluación de corpus y exportación de 16 filas JSON/CSV');
+ } finally {await fs.rm(directory,{recursive:true,force:true});}
+
 };
