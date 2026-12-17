@@ -1,0 +1,104 @@
+{
+  "observedAt": "2026-12-17T01:12:32.361Z",
+  "baseCommit": "bbde78339a7f36b1940c56423e7ae38fbd5e0ba5",
+  "originalManifestSha256": "5b1f98a77f2c037b208e5568bc6379f348880b183f85a3bf4378db2cb6146679",
+  "reason": "Stored SHA-256 values differ from tracked corpus bytes; exact origin undetermined.",
+  "changes": [
+    {
+      "id": "V01",
+      "file": "evaluation/casos/V01.py",
+      "previousSha256": "91f5d90f6eba7820b665566431d6c42c2fe1342175eefe90fa927ff49bb49a39",
+      "trackedSha256": "e0b26b0184a1cbcca4634864b4a6705d52a31a2a4be924efc469e716866a641f"
+    },
+    {
+      "id": "V02",
+      "file": "evaluation/casos/V02.py",
+      "previousSha256": "8075e0a89cf25ce14506e2ec51516d00608ce592927ab160bdbbbd938f4e3226",
+      "trackedSha256": "83b0fbd5f50a7bd7edf556e9e403f683b04e319d8c45823feae3e8bf92e30e75"
+    },
+    {
+      "id": "V03",
+      "file": "evaluation/casos/V03.py",
+      "previousSha256": "47450bb78c854e1ff7b636c57b729e435198e67994b45b52b433bad8c288f149",
+      "trackedSha256": "c38a7f30e521a16df2cc7886d61906258611f16472ec480b51b8ae53448083ad"
+    },
+    {
+      "id": "V04",
+      "file": "evaluation/casos/V04.py",
+      "previousSha256": "aa17a80e7cc88fb235256008ade731db0e105854d188a9eb80f09728a5999ddb",
+      "trackedSha256": "71be0e1be627b4e0fba004247372635cadb297ff5b0b8ba2447630fc46130fa5"
+    },
+    {
+      "id": "S01",
+      "file": "evaluation/casos/S01.py",
+      "previousSha256": "06366b82be4835fba31f2741a1bb3dedee997dfcbd68f32ca10acafecc8fbd71",
+      "trackedSha256": "2a9f1cb977d87e10d5e6303fe5741cd2b01badb1febef0b8801c2dfa78c84798"
+    },
+    {
+      "id": "S02",
+      "file": "evaluation/casos/S02.py",
+      "previousSha256": "be8d31a67f1f928d22ba73b2b910ea85168a9cc440ee16c50b3074f268e42931",
+      "trackedSha256": "fbc455a274b3a65c162a4276e88d06cedc4bc186032df61d6b532144ff8e343a"
+    },
+    {
+      "id": "S03",
+      "file": "evaluation/casos/S03.py",
+      "previousSha256": "08dde7f75715dea833a084991f92a794399b2ef7c1b969a3a69ab2794642238c",
+      "trackedSha256": "f6e9fdef69b09d619e24218c20efaea4a4ceb8ffb0c61bbd7be08d20700fac86"
+    },
+    {
+      "id": "S04",
+      "file": "evaluation/casos/S04.py",
+      "previousSha256": "6aab6cd3e06612652a04b2b08783149381eb1accb5b354869d71c50214fa2c67",
+      "trackedSha256": "d4b3a68edccff72085a4865a2a8dc4aa09dba5e8d79da1123ae876672562cef0"
+    },
+    {
+      "id": "VF01",
+      "file": "evaluation/casos/VF01.py",
+      "previousSha256": "2721ff3aad0534b1ce87e5273f3a78b2ff3923170a7f0a1465deeef51bfcbb37",
+      "trackedSha256": "b38f50180af4da84b55cca864d1de483e8fd7e3509886ab7b5143bd57fd514a0"
+    },
+    {
+      "id": "VF02",
+      "file": "evaluation/casos/VF02.py",
+      "previousSha256": "f63d3cf2aa7b53233de8f7d38459983bd349557c0175f5d5fbe1f05cc6a2bbd9",
+      "trackedSha256": "756a4b79e86f1619e0a5096ffa6d987d5a3211f7ce53f82094382c6a3f4e998c"
+    },
+    {
+      "id": "VF03",
+      "file": "evaluation/casos/VF03.py",
+      "previousSha256": "8829737e9a854ffb23d6e89566d0f787c77ac11bb4e9e1bdf0d953846ade3d11",
+      "trackedSha256": "96cf39c08d55d0641274c13e7bd715653897e28b2475a435bbd3cfd512d77aed"
+    },
+    {
+      "id": "VF04",
+      "file": "evaluation/casos/VF04.py",
+      "previousSha256": "e494aeb0bb12803e4d0b7cf935b7f733cf4ab2b64f1afda378a1978f2fd01a69",
+      "trackedSha256": "44f9aa61feb92baf6440e9770c839abfe9e02d14f8a7b61e4de0388f4938644f"
+    },
+    {
+      "id": "SF01",
+      "file": "evaluation/casos/SF01.py",
+      "previousSha256": "ac4b67adaf68bdc949724c0af94a906607c600f8d605b1b650463359d1d2b40f",
+      "trackedSha256": "1de4622186d2e9cda0c06f62f64fc53613567beed1b7f8e2e0a6e367c141fc3e"
+    },
+    {
+      "id": "SF02",
+      "file": "evaluation/casos/SF02.py",
+      "previousSha256": "b7b0a3d7abf75f1cc8f3d5fc10ec9dee64b54431f191cd79ece776a0907e1b37",
+      "trackedSha256": "59e4aa67f59a7294f7874f3fc34374a5039e921992c3e8d0cc0b624ae3ec65b6"
+    },
+    {
+      "id": "SF03",
+      "file": "evaluation/casos/SF03.py",
+      "previousSha256": "6cab1cc350439690f88410cc81e3950963cf8af33a5a0e6a4edf7e7f2f43164e",
+      "trackedSha256": "0c05e4dae9b69c8f78d92c6f8a9eb92e173169159cff696e4bf827ad17243f64"
+    },
+    {
+      "id": "SF04",
+      "file": "evaluation/casos/SF04.py",
+      "previousSha256": "1810cc3a727cc7e595bf5255193bf48d2ac91e5f47ed06873839119bdacbba25",
+      "trackedSha256": "aa84d830e01f332f1cfb83f8e169b17c3f3ea4a08a0683238d0af683c1759338"
+    }
+  ]
+}
