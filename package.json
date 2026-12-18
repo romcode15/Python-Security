@@ -2,7 +2,7 @@
   "name": "python-security-dsr",
   "displayName": "Python Security DSR",
   "description": "Análisis estático local de código Python en VS Code.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "grupo2-dsr",
   "private": true,
   "license": "UNLICENSED",
@@ -69,6 +69,11 @@
           "type": "boolean",
           "default": true,
           "description": "Guardar copias locales del codigo analizado para comparar versiones."
+        },
+        "pythonSecurity.autoReport": {
+          "type": "boolean",
+          "default": true,
+          "description": "Crear y actualizar un informe Markdown junto a cada archivo Python después de analizarlo."
         }
       }
     },

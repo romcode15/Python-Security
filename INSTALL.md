@@ -2,10 +2,10 @@
 
 ## Instalación local
 
-Obtener el archivo python-security-dsr-0.1.0.vsix. En VS Code, abrir Extensiones, seleccionar «Instalar desde VSIX» y elegir el archivo. También se puede usar la terminal.
+Obtener el archivo python-security-dsr-0.1.1.vsix. En VS Code, abrir Extensiones, seleccionar «Instalar desde VSIX» y elegir el archivo. También se puede usar la terminal.
 
 ```powershell
-code --install-extension "C:\ruta\python-security-dsr-0.1.0.vsix"
+code --install-extension "C:\ruta\python-security-dsr-0.1.1.vsix"
 ```
 
 Después de instalar, abrir la carpeta del proyecto Python que se desea revisar. El proyecto puede estar en cualquier ubicación local y no necesita contener los archivos fuente de la extensión.
@@ -39,7 +39,13 @@ Listar hallazgos del archivo presenta la lista accesible mediante teclado y el a
 
 Comparar hallazgos con la versión anterior requiere dos contenidos distintos analizados del mismo documento. La extensión conserva hashes y, cuando saveSnapshots está habilitado, copias locales para abrir diferencias.
 
-Exportar informe Markdown permite elegir dónde guardar el resultado vigente. El informe distingue análisis completo, parcial y fallido. La ausencia de alertas no demuestra la ausencia de vulnerabilidades.
+Después de cada análisis vigente se guarda automáticamente un Markdown junto al archivo Python. app.py genera app.py-informe-seguridad.md. Los análisis manuales, automáticos y de selecciones actualizan ese mismo informe con la versión, fecha, alcance, cobertura y hallazgos más recientes. Si se corrigen las alertas, el informe pasa a mostrar el resultado sin hallazgos; si falla el motor, identifica el error. Los archivos homónimos en distintas carpetas tienen informes separados.
+
+Los análisis cancelados o desactualizados no reemplazan el informe. El Markdown no se abre automáticamente. Los documentos que aún no tienen una ruta necesitan guardarse primero como archivo Python. Los cambios sin guardar en un archivo que ya tiene ruta sí se incluyen.
+
+pythonSecurity.autoReport está activado de forma predeterminada y puede deshabilitarse. Si no hay permiso de escritura o el destino contiene un Markdown ajeno, se muestra un aviso y se conserva el resultado del análisis. No se reemplaza contenido ajeno.
+
+Exportar informe Markdown permite guardar una copia adicional en el destino elegido. El informe distingue análisis completo, parcial y fallido. La ausencia de alertas no demuestra la ausencia de vulnerabilidades.
 
 ## Datos y configuración
 

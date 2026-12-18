@@ -1,5 +1,6 @@
 'use strict';
 const path=require('node:path'),{formatMarkdownReport}=require('./markdown-report');
+const {defaultReportUri}=require('./automatic-report');
 async function exportMarkdown(controller,destination) {
  const v=controller.vscode,document=v.window.activeTextEditor?.document;
  if(!document||document.languageId!=='python'){v.window.showWarningMessage('Abre un documento Python para exportar.');return null;}
@@ -12,8 +13,7 @@ async function exportMarkdown(controller,destination) {
   if(!record||document.isClosed||record.versionDocumento!==document.version){v.window.showWarningMessage('El documento cambió. Ejecuta la exportación otra vez.');return null;}
   const sequence=state.sequence;
   if(!destination){
-   const name=path.basename(document.fileName??'documento.py',path.extname(document.fileName??'documento.py'))+'-informe-seguridad.md';
-   const defaultUri=document.isUntitled?undefined:v.Uri.joinPath(document.uri,'..',name);
+   const defaultUri=defaultReportUri(v,document)??undefined;
    destination=await v.window.showSaveDialog({defaultUri,filters:{Markdown:['md']},saveLabel:'Exportar informe'});
   }
   if(!destination)return null;

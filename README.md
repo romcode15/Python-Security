@@ -20,13 +20,15 @@ py -m venv .venv
 
 Configurar pythonSecurity.pythonPath con la ruta absoluta de .venv\Scripts\python.exe. Abrir el proyecto en VS Code, elegir «Ejecutar extensión (F5)» y abrir un documento Python en la ventana de desarrollo.
 
-## Analizar y exportar
+## Analizar y guardar informes
 
 Ejecutar «Python Security: Analizar archivo actual» para revisar el texto vigente. «Analizar fragmento seleccionado» amplía la selección a líneas completas y conserva sus coordenadas en el editor. El modo automático se configura con pythonSecurity.trigger y pythonSecurity.debounceMs.
 
 «Mostrar cobertura del análisis» presenta qué líneas se revisaron y cuáles quedaron fuera. «Listar hallazgos del archivo» permite elegir con teclado una alerta y consultar su explicación y recomendación. El atajo de la lista es Ctrl+Alt+Shift+H.
 
-«Exportar informe Markdown» guarda el resultado vigente del archivo o de la selección en el destino elegido. Si el contenido cambió, solicita un análisis nuevo. Cancelar el diálogo conserva el destino sin cambios. Una ejecución fallida se identifica como fallo en el informe.
+Después de cada análisis vigente se crea o actualiza automáticamente un informe junto al archivo Python. Por ejemplo, app.py genera app.py-informe-seguridad.md. Los análisis posteriores del mismo archivo actualizan ese mismo Markdown, incluidos resultados sin alertas, parciales y fallidos. Los análisis cancelados o desactualizados conservan el informe anterior. Una selección actualiza el informe con su alcance explícito. Los archivos de distintas carpetas conservan informes independientes. Los documentos sin ruta necesitan guardarse como .py antes de poder crear un informe automático.
+
+«Exportar informe Markdown» permite guardar una copia del resultado vigente del archivo o de la selección en el destino elegido. Si el contenido cambió, solicita un análisis nuevo. Cancelar el diálogo conserva el destino sin cambios. Una ejecución fallida se identifica como fallo en el informe.
 
 «Comparar hallazgos con la versión anterior» contrasta dos contenidos distintos y abre sus instantáneas cuando existen. La desaparición de una alerta requiere comprobación independiente de la corrección.
 
@@ -53,6 +55,7 @@ El corpus incluido contiene 16 casos sintéticos preparados con Codex. Su proced
 | pythonSecurity.debounceMs | 1000 | Pausa de escritura, configurable entre 100 y 10000 ms. |
 | pythonSecurity.logDirectory | vacío | Utiliza el almacenamiento local de la extensión o la carpeta elegida. |
 | pythonSecurity.saveSnapshots | true | Conserva copias locales del código para comparar versiones. |
+| pythonSecurity.autoReport | true | Crea y actualiza el Markdown junto al archivo Python después de cada análisis vigente. |
 
 Las instantáneas pueden contener código sensible. Desactivar saveSnapshots evita nuevas copias, sin borrar las anteriores. La extensión analiza localmente el código y no ejecuta los fragmentos durante el análisis estático.
 
@@ -66,7 +69,7 @@ npm run test:host
 
 La suite completa requiere Bandit y el corpus. Definir PYTHON_SECURITY_PYTHON evita que una detección alternativa oculte su ausencia. El ejecutor del host descarga VS Code mediante @vscode/test-electron cuando VSCODE_EXECUTABLE no apunta a una instalación local.
 
-La suite registrada pasó 66 pruebas sin fallos ni omisiones y el host real terminó con código 0. Los ensayos cubren análisis, cobertura, selección, edición, versiones, métricas, exportación y diagnósticos. Los perfiles temporales del host permanecen en Windows cuando el cierre mantiene recursos ocupados.
+La suite registrada pasó 74 pruebas sin fallos ni omisiones. La verificación de instalación de la versión 0.1.1 se documenta en el issue #55. El ensayo previo del host real terminó con código 0. Los ensayos cubren análisis, cobertura, selección, edición, versiones, métricas, exportación y diagnósticos. Los perfiles temporales del host permanecen en Windows cuando el cierre mantiene recursos ocupados.
 
 ## Documentación y evidencia
 
@@ -85,4 +88,4 @@ El trabajo se integra por issue y se revisa mediante PR. Las asignaciones, la au
 
 ## Empaquetar la extensión
 
-Ejecutar npm run package:vsix para generar dist/python-security-dsr-0.1.0.vsix. El instalador excluye ejemplos, corpus, pruebas y documentación de desarrollo. Esos recursos permanecen en el repositorio.
+Ejecutar npm run package:vsix para generar dist/python-security-dsr-0.1.1.vsix. El instalador excluye ejemplos, corpus, pruebas y documentación de desarrollo. Esos recursos permanecen en el repositorio.
