@@ -4,6 +4,7 @@ class Controller {
   constructor(vscode,output,analyze=analyzeSource,context=null) {
     this.vscode=vscode;this.output=output;this.analyzeSource=analyze;this.context=context;this.runs=[];this.runLog=null;
     this.sequence=0;this.abort=null;this.last=null;this.states=new Map();this.disposed=false;
+    this.reports=new (require('./automatic-report').AutomaticReports)(vscode,output);
     this.collection=vscode.languages?.createDiagnosticCollection('python-security');
     this.closed=vscode.workspace.onDidCloseTextDocument?.(document=>{
       this.state(document).abort?.abort();this.states.delete(document.uri.toString());
@@ -43,6 +44,7 @@ class Controller {
     const version=document.version,source=scope.source;
     const base={documentId:document.uri.toString(),context:scope.context,trigger,source,documentVersion:version,lineOffset:scope.lineOffset,columnOffset:scope.columnOffset};
     const config=v.workspace.getConfiguration('pythonSecurity',document.uri);
+    const isCurrent=()=>!document.isClosed&&document.version===version&&state.sequence===sequence&&!this.disposed&&!abort.signal.aborted;
     try {
       const result=await this.analyzeSource(source,{
         pythonPath:config.get('pythonPath',''),
@@ -54,15 +56,20 @@ class Controller {
       }
       const record=await this.recordRun({...base,result:offsetResult(result,scope)},startedAt,since);
       if(state.sequence!==sequence || document.isClosed || document.version!==version || this.disposed)return null;
-      this.last={uri:document.uri,version,result,displayResult:offsetResult(result,scope),scope,source,trigger,record,sequence};state.last=this.last;
+      const last={uri:document.uri,version,result,displayResult:offsetResult(result,scope),scope,source,trigger,record,sequence};
+      this.last=last;state.last=last;
+      last.report=await this.reports.update(document,record,isCurrent);
+      if(!isCurrent())return null;
       this.output.appendLine(JSON.stringify({document:document.uri.toString(),version,scope:scope.label,...result},null,2));
       if(trigger==='manual'||trigger==='seleccion')this.output.show(true);
       return result;
     } catch(error) {
-      await this.recordRun({...base,status:error.code==='ABORTED'?'cancelado':error.code==='TIMEOUT'?'tiempo-agotado':'error',error},startedAt,since);
+      const record=await this.recordRun({...base,status:error.code==='ABORTED'?'cancelado':error.code==='TIMEOUT'?'tiempo-agotado':'error',error},startedAt,since);
       if (state.sequence!==sequence || this.disposed || error.code==='ABORTED' || document.isClosed || document.version!==version) return null;
       this.last=null;state.last=null;
       this.collection?.delete(document.uri);
+      await this.reports.update(document,record,isCurrent);
+      if(!isCurrent())return null;
       this.output.appendLine('Error: '+error.message);
       v.window.showErrorMessage('No se pudo analizar Python: '+error.message);
       return null;

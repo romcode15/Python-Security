@@ -1,0 +1,33 @@
+{
+  "started": "2026-12-18T00:04:56.486Z",
+  "success": true,
+  "checks": [
+    "La extensión instalada carga desde extensions con ExtensionMode.Production",
+    "Activación y análisis automático al abrir el proyecto independiente",
+    "El análisis automático crea app.py-informe-seguridad.md junto al archivo",
+    "Análisis manual de cambios sin guardar, diagnóstico y exportación completa",
+    "Comparación de versiones, instantáneas y limpieza de diagnósticos",
+    "El informe automático se actualiza en el mismo archivo al corregir el código",
+    "Fragmento incompleto, sangría, cobertura y coordenadas del informe",
+    "Mensaje de error y exportación fallida ante un intérprete inexistente",
+    "Dos archivos con el mismo nombre en carpetas distintas conservan informes independientes"
+  ],
+  "packageSha256": "3eed79aff3ca1424876d8b1fc3bb2f7bb7773eaed7865177c1ca5df90859d829",
+  "extension": {
+    "id": "grupo2-dsr.python-security-dsr",
+    "version": "0.1.1",
+    "path": "<perfil-aislado>/extensions/grupo2-dsr.python-security-dsr-0.1.1",
+    "mode": 1
+  },
+  "environment": {
+    "vscode": "1.151.0",
+    "platform": "win32",
+    "workspace": "<proyecto-python-independiente>",
+    "pythonAndBandit": [
+      "3.14.3",
+      "1.9.4"
+    ]
+  },
+  "finished": "2026-12-18T00:05:16.776Z",
+  "rawEvidenceSha256": "04780daa789d468045dcfbcd01dcc65408424b3db9a95115d59533135a244259"
+}

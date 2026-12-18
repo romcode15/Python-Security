@@ -72,11 +72,11 @@ Los talleres de requisitos y diseño del Grupo 2 definen REQ-01 a REQ-08. El inf
 
 **En el estudio.** Comparar motores sobre los mismos casos y condiciones. El adaptador de prueba permite verificar la interfaz. La comparación empírica necesita motores independientes.
 
-### REQ-09. Exportación del informe Markdown
+### REQ-09. Informe Markdown automático y exportación
 
-**Alcance.** Guardar el análisis vigente del archivo o de la selección para que pueda revisarse fuera del editor.
+**Alcance.** Crear y actualizar automáticamente un informe por archivo después de cada análisis vigente del documento o de una selección. Mantener la exportación manual para guardar copias adicionales.
 
-**Criterio de aceptación.** Exportar una selección parcial y cotejar el archivo Markdown con el editor. Deben coincidir documento, versión, alcance, analizador, estado, cobertura, omisiones y hallazgos con sus rangos, reglas, severidad, CWE disponible, explicaciones y recomendaciones. Cancelar el diálogo o cambiar la versión antes de guardar debe dejar el destino intacto. Si falló la ejecución, el informe debe identificar el error.
+**Criterio de aceptación.** Analizar app.py y comprobar la creación de app.py-informe-seguridad.md en su carpeta. Modificarlo y repetir el análisis: debe actualizarse el mismo informe, sin duplicados, tanto con alertas nuevas como sin hallazgos o ante un fallo. Verificar informes separados para archivos homónimos en distintas carpetas, protección de Markdown ajeno y descarte de escrituras de resultados cancelados o desactualizados. Exportar además una selección parcial y cotejar el archivo Markdown con el editor. Deben coincidir documento, versión, alcance, analizador, estado, cobertura, omisiones y hallazgos con sus rangos, reglas, severidad, CWE disponible, explicaciones y recomendaciones. Cancelar el diálogo o cambiar la versión antes de guardar debe dejar el destino intacto. Si falló la ejecución, el informe debe identificar el error.
 
 **En el estudio.** Comprobar la concordancia del informe con el registro de la misma ejecución. Evaluar por separado si el informe facilita la revisión.
 
@@ -97,3 +97,5 @@ Cada enlace corresponde a un issue con la etiqueta del requisito. El [alcance ge
 | REQ-09 | — | — | [#21](https://github.com/romcode15/Python-Security/issues/21), [#22](https://github.com/romcode15/Python-Security/issues/22), [#23](https://github.com/romcode15/Python-Security/issues/23), [#24](https://github.com/romcode15/Python-Security/issues/24) |
 
 Para documentar cada comprobación, registrar en el issue la versión o commit, el entorno, la entrada, la acción, el resultado esperado, el resultado observado y el enlace a la prueba o al informe. Distinguir la persona asignada, la autoría del cambio y la revisión efectuada. El estado del tablero refleja el avance del trabajo. La aceptación técnica y los resultados del estudio requieren sus propias evidencias.
+
+La ampliación de REQ-09 para guardar automáticamente el informe por archivo se registra en el issue #55, después de los tres hitos iniciales.

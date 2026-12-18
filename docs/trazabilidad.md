@@ -12,7 +12,7 @@ La matriz vincula los nueve requisitos con los issues, la implementación y las 
 | REQ-06 | [#17](https://github.com/romcode15/Python-Security/issues/17), [#18](https://github.com/romcode15/Python-Security/issues/18), [#19](https://github.com/romcode15/Python-Security/issues/19) | src/dataset.js, src/evaluation.js | [dataset](../test/dataset.test.js), [evaluation](../test/evaluation.test.js), [export-evaluation](../test/export-evaluation.test.js) |
 | REQ-07 | [#14](https://github.com/romcode15/Python-Security/issues/14), [#17](https://github.com/romcode15/Python-Security/issues/17), [#19](https://github.com/romcode15/Python-Security/issues/19) | src/history.js, src/evaluation-export.js | [record](../test/record.test.js), [export-evaluation](../test/export-evaluation.test.js) |
 | REQ-08 | [#2](https://github.com/romcode15/Python-Security/issues/2), [#4](https://github.com/romcode15/Python-Security/issues/4), [#5](https://github.com/romcode15/Python-Security/issues/5), [#6](https://github.com/romcode15/Python-Security/issues/6) | src/analyzers, src/core/python.js | [python](../test/python.test.js), [finding](../test/finding.test.js), [bandit](../test/bandit.test.js), [integration](../test/integration.test.js) |
-| REQ-09 | [#21](https://github.com/romcode15/Python-Security/issues/21), [#22](https://github.com/romcode15/Python-Security/issues/22), [#23](https://github.com/romcode15/Python-Security/issues/23), [#24](https://github.com/romcode15/Python-Security/issues/24) | src/markdown-report.js, src/export-markdown.js | [markdown](../test/markdown.test.js), [export-markdown](../test/export-markdown.test.js) |
+| REQ-09 | [#21](https://github.com/romcode15/Python-Security/issues/21), [#22](https://github.com/romcode15/Python-Security/issues/22), [#23](https://github.com/romcode15/Python-Security/issues/23), [#24](https://github.com/romcode15/Python-Security/issues/24) | src/markdown-report.js, src/export-markdown.js, src/automatic-report.js | [markdown](../test/markdown.test.js), [export-markdown](../test/export-markdown.test.js), [automatic-report](../test/automatic-report.test.js) |
 
 ## Evidencia por actividad
 
@@ -42,6 +42,7 @@ La matriz vincula los nueve requisitos con los issues, la implementación y las 
 | [#22](https://github.com/romcode15/Python-Security/issues/22) | [Nota de verificación](evidencias/issue-22.md) |
 | [#23](https://github.com/romcode15/Python-Security/issues/23) | [Nota de verificación](evidencias/issue-23.md) |
 | [#24](https://github.com/romcode15/Python-Security/issues/24) | [Nota de verificación](evidencias/issue-24.md) |
+| [#55](https://github.com/romcode15/Python-Security/issues/55) | Informe Markdown automático por archivo: [pruebas](../test/automatic-report.test.js) y [evidencia](evidencias/issue-55.md). |
 
 ## Reproducción
 

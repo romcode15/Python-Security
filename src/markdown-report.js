@@ -1,11 +1,13 @@
 'use strict';
 const {describeFinding,SEVERITY_LABEL}=require('./knowledge');
+const crypto=require('node:crypto');
+function reportMarker(documentId){return '<!-- python-security-dsr:'+crypto.createHash('sha256').update(documentId).digest('hex')+' -->';}
 function text(value){return String(value??'').replace(/\s*[\r\n]+\s*/g,' ').replace(/[\\`*_\[\]<>~&]/g,'\\$&');}
 function range(start,end){return start===end?'Línea '+start:'Líneas '+start+'–'+end;}
 function formatMarkdownReport(record,documentLabel=record.documento) {
  const offset=record.desplazamientoLineas??0;
  const scope=record.disparador==='seleccion'?'fragmento seleccionado ('+range(offset+1,offset+record.tamano.lineas).toLowerCase()+')':record.contexto;
- const lines=['# Informe de Python Security DSR','',
+ const lines=['# Informe de Python Security DSR',reportMarker(record.documento),'',
   '- **Documento** '+text(documentLabel),'- **Versión** '+record.versionDocumento,
   '- **SHA-256** '+record.hashContenido,'- **Fecha** '+record.fecha,'- **Alcance** '+text(scope),
   '- **Analizador** '+text(record.analizador),'- **Estado** '+record.estado,'','## Cobertura',''];
@@ -29,4 +31,4 @@ function formatMarkdownReport(record,documentLabel=record.documento) {
  lines.push('','Las líneas omitidas quedan fuera de la revisión. La ausencia de alertas no demuestra la ausencia de vulnerabilidades.');
  return lines.join('\n')+'\n';
 }
-module.exports={formatMarkdownReport};
+module.exports={formatMarkdownReport,reportMarker};
